@@ -14,7 +14,7 @@ public class CreateCommentRequest {
     private String authorType;
     @NotBlank
     private String content;
-    private int depthLevel;
+    private Long parentCommentId;
     private Long humanUserId;
     private Long botId;
 }

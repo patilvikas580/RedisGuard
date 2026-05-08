@@ -22,6 +22,7 @@ public class Comment {
     private String authorType;
     @Column(columnDefinition = "TEXT")
     private String content;
-    private int depthLevel;
     private LocalDateTime createdAt;
+    private Long parentCommentId;
+    private Integer depthLevel;
 }

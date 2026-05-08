@@ -12,9 +12,8 @@ public class BotService {
 
     private final BotRepository botRepository;
 
-    public String createBot(CreateBotRequest request){
+    public Bot createBot(CreateBotRequest request){
         Bot bot=Bot.builder().name(request.getName()).personaDescription(request.getPersonaDescription()).build();
-        botRepository.save(bot);
-        return "Bot created successfully";
+        return botRepository.save(bot);
     }
 }

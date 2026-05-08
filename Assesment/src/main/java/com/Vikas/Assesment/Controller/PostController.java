@@ -23,10 +23,9 @@ public class PostController {
         return postService.createPost(request);
     }
     @PostMapping("/{postId}/like")
-    public String likePost(
-            @PathVariable Long postId){
+    public String likePost(@PathVariable Long postId,@RequestParam Long userID){
 
-        return postService.likePost(postId);
+        return postService.likePost(postId,userID);
     }
     @GetMapping("/{postId}/virality")
     public String getVirality(@PathVariable Long postId){

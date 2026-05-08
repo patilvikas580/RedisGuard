@@ -11,9 +11,9 @@ import org.springframework.stereotype.Service;
 public class UserService {
     private final UserRepository userRepository;
 
-    public String createUser(CreateUserRequest request){
+    public User createUser(CreateUserRequest request){
         User user=User.builder().username(request.getUsername()).is_premium(request.is_premium()).build();
-        userRepository.save(user);
-        return "User added into DB successfully";
+       return userRepository.save(user);
+
     }
 }

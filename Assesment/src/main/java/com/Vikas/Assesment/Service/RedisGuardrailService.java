@@ -66,4 +66,11 @@ public class RedisGuardrailService {
             throw new TooManyRequestsException("Cooldown active");
         }
     }
+    public void decrementBotCount(Long postId){
+
+        String key = "post:" + postId + ":bot_count";
+
+        redisTemplate.opsForValue()
+                .decrement(key);
+    }
 }

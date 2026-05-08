@@ -1,6 +1,7 @@
 package com.Vikas.Assesment.Controller;
 
 import com.Vikas.Assesment.Entity.CreateUserRequest;
+import com.Vikas.Assesment.Entity.User;
 import com.Vikas.Assesment.Service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -15,7 +16,7 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping
-    private String createU(@RequestBody CreateUserRequest request){
+    private User createU(@RequestBody CreateUserRequest request){
         return userService.createUser(request);
     }
 }

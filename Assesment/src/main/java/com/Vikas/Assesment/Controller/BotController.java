@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class BotController {
     private final BotService botService;
     @PostMapping
-    public final String createBo(@RequestBody CreateBotRequest request){
+    public final Bot createBo(@RequestBody CreateBotRequest request){
         return botService.createBot(request);
 
     }
