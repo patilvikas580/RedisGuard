@@ -6,10 +6,10 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
 @EnableScheduling
-public class AssesmentApplication {
+public class RedisGuardApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(AssesmentApplication.class, args);
+		SpringApplication.run(RedisGuardApplication.class, args);
 	}
 
 }
