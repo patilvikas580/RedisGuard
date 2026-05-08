@@ -1,0 +1,20 @@
+package com.Vikas.Assesment.Dto;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.*;
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class CreateCommentRequest {
+
+    private Long authorId;
+    private String authorType;
+    @NotBlank
+    private String content;
+    private int depthLevel;
+    private Long humanUserId;
+    private Long botId;
+}
