@@ -11,40 +11,19 @@ import java.time.Duration;
 public class NotificationService {
     private final StringRedisTemplate redisTemplate;
 
-    public void handleNotification(
-            Long userId,
-            String message){
+    public void handleNotification(Long userId, String message){
 
-        String cooldownKey =
-                "notif:user:" + userId;
+        String cooldownKey = "notif:user:" + userId;
+        Boolean exists = redisTemplate.hasKey(cooldownKey);
 
-        Boolean exists =
-                redisTemplate.hasKey(cooldownKey);
-
-        if(Boolean.TRUE.equals(exists)){
-
-            String listKey =
-                    "user:" + userId + ":pending_notifs";
-
-            redisTemplate.opsForList()
-                    .rightPush(listKey, message);
-
-            System.out.println(
-                    "Notification added to batch"
-            );
-
+        if(Boolean.TRUE.equals(exists))
+        {
+            String listKey = "user:" + userId + ":pending_notifs";
+            redisTemplate.opsForList().rightPush(listKey, message);
+            System.out.println("Notification added to batch");
         }else{
-
-            System.out.println(
-                    "Push Notification Sent To User"
-            );
-
-            redisTemplate.opsForValue()
-                    .set(
-                            cooldownKey,
-                            "sent",
-                            Duration.ofMinutes(15)
-                    );
+            System.out.println("Push Notification Sent To User");
+            redisTemplate.opsForValue().set(cooldownKey, "sent", Duration.ofMinutes(15));
         }
     }
 }

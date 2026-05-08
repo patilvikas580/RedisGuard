@@ -14,6 +14,7 @@ import java.util.Set;
 public class NotificationScheduler {
 
         private final StringRedisTemplate redisTemplate;
+
         @Scheduled(fixedRate = 300000)
         public void processNotifications(){
             // get all pending notification keys
@@ -37,7 +38,6 @@ public class NotificationScheduler {
                 {
                     String firstBotMessage =notifications.get(0);
                     int others = notifications.size() - 1;
-
                     System.out.println("Summarized Push Notification: "
                                     + firstBotMessage
                                     + " and "

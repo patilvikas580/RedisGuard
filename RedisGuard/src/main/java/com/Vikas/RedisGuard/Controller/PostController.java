@@ -13,10 +13,9 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class PostController {
 
-    @Autowired
-    PostService postService;
-    @Autowired
-    ViralityService viralityService;
+
+    private final PostService postService;
+    private final ViralityService viralityService;
 
     @PostMapping
     public Post createPost(@RequestBody CreatePostRequest request){
@@ -24,7 +23,6 @@ public class PostController {
     }
     @PostMapping("/{postId}/like")
     public String likePost(@PathVariable Long postId,@RequestParam Long userID){
-
         return postService.likePost(postId,userID);
     }
     @GetMapping("/{postId}/virality")

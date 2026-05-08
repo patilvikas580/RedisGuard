@@ -8,7 +8,6 @@ import lombok.*;
 @AllArgsConstructor
 @Builder
 public class CreateBotRequest {
-
     private String name;
     private String personaDescription;
 }

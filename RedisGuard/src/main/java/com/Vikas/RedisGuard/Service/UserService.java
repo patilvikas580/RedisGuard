@@ -13,7 +13,6 @@ public class UserService {
 
     public User createUser(CreateUserRequest request){
         User user=User.builder().username(request.getUsername()).is_premium(request.is_premium()).build();
-       return userRepository.save(user);
-
+        return userRepository.save(user);
     }
 }

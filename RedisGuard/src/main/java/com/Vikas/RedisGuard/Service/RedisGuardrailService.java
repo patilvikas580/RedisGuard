@@ -28,33 +28,14 @@ public class RedisGuardrailService {
                     """,
                     Long.class
             );
+
     public void checkHorizontalLimit(Long postId){
 
-        String key =
-                "post:" + postId + ":bot_count";
-
-        Long result =
-                redisTemplate.execute(
-                        horizontalLimitScript,
-                        List.of(key),
-                        "100"
-                );
+        String key = "post:" + postId + ":bot_count";
+        Long result = redisTemplate.execute(horizontalLimitScript, List.of(key), "100");
 
         if(result == null || result == 0){
-
-            throw new TooManyRequestsException(
-                    "Bot limit exceeded"
-            );
-        }
-    }
-
-    public void checkDepth(int depth){
-
-        if(depth > 20){
-
-            throw new RuntimeException(
-                    "Depth exceeded"
-            );
+            throw new TooManyRequestsException("Bot limit exceeded");
         }
     }
 
@@ -67,10 +48,7 @@ public class RedisGuardrailService {
         }
     }
     public void decrementBotCount(Long postId){
-
         String key = "post:" + postId + ":bot_count";
-
-        redisTemplate.opsForValue()
-                .decrement(key);
+        redisTemplate.opsForValue().decrement(key);
     }
 }

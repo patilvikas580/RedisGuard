@@ -1,4 +1,4 @@
-# Spring Boot Virality & Guardrail System
+# RedisGuard
 
 A high-performance Spring Boot microservice acting as a central API gateway with Redis-backed guardrails, a virality scoring engine, and a smart notification batching system.
 
